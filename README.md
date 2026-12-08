@@ -2,7 +2,7 @@
 
 Code for the analyses and figures in *[title]*, Vieira et al.
 
-Derived data: Zenodo DOI [pending].
+Derived data: https://doi.org/10.5281/zenodo.24981730
 Raw reads: public SRA/ENA accessions listed in
 `analysis_metadata_v4_biosamples.csv` (Zenodo).
 
