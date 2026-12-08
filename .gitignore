@@ -1,0 +1,32 @@
+# data belongs on Zenodo, not here
+*.tsv
+*.tsv.gz
+*.csv
+*.rds
+*.fna
+*.faa
+*.fa
+*.fastq
+*.fastq.gz
+*.bam
+*.bai
+*.gbk
+*.png
+*.pdf
+*.svg
+*.newick
+*.treefile
+*.iqtree
+
+# job output
+logs/
+slurm-*.out
+*.out
+*.err
+
+# scratch
+__pycache__/
+.Rhistory
+.RData
+.ipynb_checkpoints/
+deposit/
