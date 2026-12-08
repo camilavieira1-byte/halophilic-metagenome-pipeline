@@ -1,5 +1,5 @@
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(patchwork); library(scales) })
-setwd("/ibex/project/c2233/phages_camila")
+BASE <- Sys.getenv("SALINE_BASE", unset = "."); setwd(BASE)
 
 D <- read.delim("d_statistic_bac120.tsv")
 E <- read.delim("domain_enrichment_firth.tsv")

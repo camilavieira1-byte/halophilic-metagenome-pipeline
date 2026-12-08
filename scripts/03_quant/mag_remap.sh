@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=mag_map
-#SBATCH --output=/ibex/project/c2233/phages_camila/logs/magmap_%A_%a.out
-#SBATCH --error=/ibex/project/c2233/phages_camila/logs/magmap_%A_%a.err
+#SBATCH --output=${SALINE_BASE}/logs/magmap_%A_%a.out
+#SBATCH --error=${SALINE_BASE}/logs/magmap_%A_%a.err
 #SBATCH --time=12:00:00
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
@@ -9,8 +9,8 @@
 set -eo pipefail
 module load samtools bwa coverm
 
-BASE=/ibex/project/c2233/phages_camila
-REF=/ibex/project/c2233/phages_camila/derep_catalog.fna
+BASE="${SALINE_BASE:?export SALINE_BASE to the data directory}"
+REF=${SALINE_BASE}/derep_catalog.fna
 OUT_DIR="$BASE/mag_coverm_mean"
 mkdir -p "$OUT_DIR" "$BASE/logs"
 

@@ -10,13 +10,13 @@
 module load megahit
 
 # Directory containing ERR_batch200_part2 files
-ERR_DIR=/ibex/project/c2233/halophiles_fastq/ERR_trimmed_all/ERR_batch200_part2
+ERR_DIR=${READS_BASE}/ERR_trimmed_all/ERR_batch200_part2
 
 # Output directory
-OUT=/ibex/project/c2233/halophiles_fastq/coassembly_ERRbatch200_part2_${SLURM_JOB_ID}_$(date +%Y%m%d_%H%M%S)
+OUT=${READS_BASE}/coassembly_ERRbatch200_part2_${SLURM_JOB_ID}_$(date +%Y%m%d_%H%M%S)
 
 # Temporary directory
-TMP=/ibex/project/c2233/halophiles_fastq/tmp/megahit_ERRbatch200_part2_${SLURM_JOB_ID}
+TMP=${READS_BASE}/tmp/megahit_ERRbatch200_part2_${SLURM_JOB_ID}
 mkdir -p "$TMP"
 
 # Build comma-separated lists of R1 and R2 files

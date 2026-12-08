@@ -2,7 +2,8 @@
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
 
 print("loading assignments...", flush=True)
 a = pd.read_csv(f"{BASE}/bgc_gcf_assignments.tsv", sep="\t", dtype=str)

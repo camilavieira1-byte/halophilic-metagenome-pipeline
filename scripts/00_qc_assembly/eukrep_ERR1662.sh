@@ -8,13 +8,13 @@
 #SBATCH --partition=batch
 
 # Activate your conda environment with EukRep
-source /ibex/sw/rl9c/seqkit/2.10.1/rl9.4_conda3/Miniconda3/bin/activate eukrep
+# seqkit must be on PATH eukrep
 
 # Input assembly (ERR1662 contigs)
-ASSEMBLY=/ibex/project/c2233/halophiles_fastq/coassembly_ERR1662_42407364_20251118_142315/final.contigs.fa
+ASSEMBLY=${READS_BASE}/coassembly_ERR1662_42407364_20251118_142315/final.contigs.fa
 
 # Output directory
-OUTDIR=/ibex/project/c2233/halophiles_fastq/eukrep_ERR1662_${SLURM_JOB_ID}
+OUTDIR=${READS_BASE}/eukrep_ERR1662_${SLURM_JOB_ID}
 mkdir -p "$OUTDIR"
 
 # Run EukRep

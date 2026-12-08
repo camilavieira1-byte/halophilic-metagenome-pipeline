@@ -4,7 +4,7 @@
 # Pairs that share nothing get log(0 + EPS); with EPS = 1e-6 that is
 # -13.8, about seven log units below the lowest real similarity.
 # vOTU has 14.8% of its pairs there, GCF 2.0%, MAG 2.7%.
-BASE <- "/ibex/project/c2233/phages_camila"
+BASE <- Sys.getenv("SALINE_BASE", unset = ".")
 setwd(BASE)
 
 P <- read.delim(gzfile("figure1_pairs.tsv.gz"))

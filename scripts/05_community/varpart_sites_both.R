@@ -13,7 +13,7 @@
 # Hellinger-per-BioSample then averaged per site, same ordiR2step selection.
 
 library(vegan)
-BASE <- "/ibex/project/c2233/phages_camila"; setwd(BASE)
+BASE <- Sys.getenv("SALINE_BASE", unset = "."); setwd(BASE)
 OUT  <- "varpart_sites_both.tsv"
 
 # Haversine in base R, so this does not depend on geosphere being installed.

@@ -2,7 +2,8 @@ import pandas as pd
 from pathlib import Path
 import hashlib
 
-BASE = Path("/ibex/project/c2233/phages_camila")
+import os
+BASE = Path(os.environ.get("SALINE_BASE", "."))
 
 def read_fasta(path):
     seqs = {}

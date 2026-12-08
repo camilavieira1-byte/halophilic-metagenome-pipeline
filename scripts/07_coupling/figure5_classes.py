@@ -17,7 +17,7 @@ import os
 import numpy as np
 import pandas as pd
 
-BASE = "/ibex/project/c2233/phages_camila"
+BASE = os.environ.get("SALINE_BASE", ".")
 os.chdir(BASE)
 CUT = "GCF_c0.5"
 

@@ -2,8 +2,10 @@
 import numpy as np, pandas as pd
 from collections import defaultdict
 
-BASE = "/ibex/project/c2233/phages_camila"
-MAP  = "/ibex/project/c2233/halophiles_fastq/coassemblies_all/mag_contig_map_final.tsv"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
+READS = os.environ.get("READS_BASE", ".")
+MAP  = os.path.join(READS, "coassemblies_all/mag_contig_map_final.tsv")
 
 m = pd.read_csv(MAP, sep="\t", header=None, names=["key", "mag"])
 m["contig"] = m["key"].str.rsplit("|", n=1).str[1]

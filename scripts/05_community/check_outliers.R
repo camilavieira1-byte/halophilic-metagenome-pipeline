@@ -13,7 +13,7 @@
 # the dataset as a whole. Decides nothing; just reports.
 # ============================================================================
 
-BASE <- "/ibex/project/c2233/phages_camila"; setwd(BASE)
+BASE <- Sys.getenv("SALINE_BASE", unset = "."); setwd(BASE)
 
 SETS <- list(GCF  = "gcf_biosample_abundance_gcf0.5_r0.5_f300.0.tsv.gz",
              vOTU = "votu_biosample_abundance_r0.5_f300.0.tsv.gz",

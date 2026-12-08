@@ -10,7 +10,7 @@ module load coverm
 which samtools coverm && coverm --version
 
 set -eo pipefail
-cd /ibex/project/c2233/phages_camila
+cd ${SALINE_BASE}
 mkdir -p biosample_bams
 
 tail -n +2 biosample_runs.tsv | while IFS=$'\t' read -r BS N RUNS; do

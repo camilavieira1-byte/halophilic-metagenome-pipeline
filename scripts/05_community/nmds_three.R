@@ -18,7 +18,7 @@
 
 suppressPackageStartupMessages(library(vegan))
 
-BASE <- "/ibex/project/c2233/phages_camila"; setwd(BASE)
+BASE <- Sys.getenv("SALINE_BASE", unset = "."); setwd(BASE)
 set.seed(1)
 K      <- 2     # dimensions
 TRYMAX <- 50

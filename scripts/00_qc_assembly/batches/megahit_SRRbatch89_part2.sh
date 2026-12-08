@@ -9,9 +9,9 @@
 
 module load megahit
 
-ERR_DIR=/ibex/project/c2233/halophiles_fastq/fastq/trimmed/SRR_batch89/SRR_batch89_part2
-OUT=/ibex/project/c2233/halophiles_fastq/coassembly_SRRbatch89_part2_${SLURM_JOB_ID}_$(date +%Y%m%d_%H%M%S)
-TMP=/ibex/project/c2233/halophiles_fastq/tmp/megahit_SRRbatch89_part2_${SLURM_JOB_ID}
+ERR_DIR=${READS_BASE}/fastq/trimmed/SRR_batch89/SRR_batch89_part2
+OUT=${READS_BASE}/coassembly_SRRbatch89_part2_${SLURM_JOB_ID}_$(date +%Y%m%d_%H%M%S)
+TMP=${READS_BASE}/tmp/megahit_SRRbatch89_part2_${SLURM_JOB_ID}
 mkdir -p "$TMP"
 
 PE1=$(ls $ERR_DIR/*_1.trimmed.fastq.gz | sort | tr '\n' ',' | sed 's/,$//')

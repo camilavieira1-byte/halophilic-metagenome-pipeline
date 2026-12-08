@@ -4,7 +4,8 @@ import glob, os, sys
 import numpy as np, pandas as pd
 from scipy.spatial.distance import pdist, squareform
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
 DIRS = {"gcf": "bgc_coverm_mean", "votu": "votu_run_mean", "mag": "mag_coverm_mean",
         "gcf_rare": "gcf_rarefied", "votu_rare": "votu_rarefied"}
 

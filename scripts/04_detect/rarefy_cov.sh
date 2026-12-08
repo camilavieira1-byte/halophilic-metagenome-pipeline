@@ -1,13 +1,13 @@
 #!/bin/bash
 #SBATCH --job-name=rarefy
-#SBATCH --output=/ibex/project/c2233/phages_camila/logs/rare_%A_%a.out
-#SBATCH --error=/ibex/project/c2233/phages_camila/logs/rare_%A_%a.err
+#SBATCH --output=${SALINE_BASE}/logs/rare_%A_%a.out
+#SBATCH --error=${SALINE_BASE}/logs/rare_%A_%a.err
 #SBATCH --time=02:00:00
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 set -eo pipefail
 module load samtools coverm
-BASE=/ibex/project/c2233/phages_camila
+BASE="${SALINE_BASE:?export SALINE_BASE to the data directory}"
 WHICH="$1"
 case "$WHICH" in
   votu) SRC="$BASE/remapped_bams"; SUF="_vs_vOTU" ;;

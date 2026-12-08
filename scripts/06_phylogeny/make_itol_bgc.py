@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 import numpy as np, pandas as pd
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
 C = pd.read_csv(f"{BASE}/mag_class_counts.tsv.gz", sep="\t", index_col=0)
 print(f"classes x MAGs: {C.shape}")
 

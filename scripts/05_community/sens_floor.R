@@ -4,7 +4,7 @@
 # floor 1 = the current rule (non-zero in all three layers).
 suppressPackageStartupMessages(library(vegan))
 
-BASE <- "/ibex/project/c2233/phages_camila"
+BASE <- Sys.getenv("SALINE_BASE", unset = ".")
 setwd(BASE)
 NCPU <- as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "8"))
 EPS <- 1e-6

@@ -2,7 +2,8 @@
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr, pearsonr
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
 
 b = pd.read_csv(f"{BASE}/votu_run_covered_fraction_collated.tsv.gz", sep="\t", index_col=0)
 d = pd.read_csv(f"{BASE}/votu_run_trimmed_mean_collated.tsv.gz",     sep="\t", index_col=0)

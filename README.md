@@ -104,6 +104,16 @@ per-BioSample quantification of it
    `PROJ_DATA` and `GDAL_DATA` to the environment's `share/`
    directories.
 
-Scripts assume the working directory is the data directory and use
-absolute paths to `/ibex/project/c2233/phages_camila`; change
-`BASE` at the top of each.
+Scripts take their paths from two environment variables:
+
+    export SALINE_BASE=/path/to/derived/data     # Zenodo contents
+    export READS_BASE=/path/to/trimmed/reads     # assembly stage only
+
+`SALINE_BASE` defaults to the current directory in the R and
+Python scripts; the shell scripts require it. Only the assembly
+and a few MAG-mapping scripts need `READS_BASE`.
+
+The SLURM wrappers carry `--account=YOUR_SLURM_ACCOUNT` along with
+partition and memory settings from the cluster this ran on. They
+are examples rather than portable job scripts: adjust them, or run
+the underlying commands directly.

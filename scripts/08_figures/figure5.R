@@ -21,7 +21,7 @@ miss <- need[!vapply(need, requireNamespace, logical(1), quietly = TRUE)]
 if (length(miss)) { cat("MISSING:", paste(miss, collapse=", "), "\n"); quit(status=1) }
 suppressPackageStartupMessages({ library(ggplot2); library(dplyr); library(patchwork) })
 
-BASE <- "/ibex/project/c2233/phages_camila"; setwd(BASE)
+BASE <- Sys.getenv("SALINE_BASE", unset = "."); setwd(BASE)
 T0 <- Sys.time()
 step <- function(...) {
   cat(sprintf("[%7.1fs] %s\n",

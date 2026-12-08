@@ -2,7 +2,8 @@
 import sys
 import numpy as np, pandas as pd
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
 rc  = pd.read_csv(f"{BASE}/biosample_read_counts.tsv", sep="\t")
 bsm = pd.read_csv(f"{BASE}/analysis_metadata_v4_biosamples.csv")
 d = rc.merge(bsm[["BioSample", "Environment"]], on="BioSample", how="left")

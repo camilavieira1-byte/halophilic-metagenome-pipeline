@@ -1,5 +1,5 @@
 library(vegan); library(geosphere)
-BASE <- "/ibex/project/c2233/phages_camila"; setwd(BASE)
+BASE <- Sys.getenv("SALINE_BASE", unset = "."); setwd(BASE)
 
 META <- read.csv("analysis_metadata_v4_biosamples.csv", stringsAsFactors=FALSE)
 rownames(META) <- META$BioSample

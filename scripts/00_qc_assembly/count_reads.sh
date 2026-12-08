@@ -3,11 +3,11 @@
 #SBATCH --time=04:00:00
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
-#SBATCH -o /ibex/project/c2233/phages_camila/logs/readcount_%j.out
-#SBATCH -e /ibex/project/c2233/phages_camila/logs/readcount_%j.err
+#SBATCH -o ${SALINE_BASE}/logs/readcount_%j.out
+#SBATCH -e ${SALINE_BASE}/logs/readcount_%j.err
 set -eo pipefail
 module load samtools
-cd /ibex/project/c2233/phages_camila
+cd ${SALINE_BASE}
 echo -e "Run_ID\ttotal_reads\tmapped_reads" > run_read_counts.tsv
 for b in mapping_bams/*.bam; do
   s=$(basename "$b" .bam)

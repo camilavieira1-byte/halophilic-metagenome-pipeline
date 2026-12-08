@@ -10,13 +10,13 @@
 module load megahit
 
 # Directory containing SRR315*, SRR330*, SRR334*, SRR520*, SRR521* files
-ERR_DIR=/ibex/project/c2233/halophiles_fastq/fastq/trimmed/SRR_batch315330334520521
+ERR_DIR=${READS_BASE}/fastq/trimmed/SRR_batch315330334520521
 
 # Output directory
-OUT=/ibex/project/c2233/halophiles_fastq/coassembly_SRRbatch315330334520521_${SLURM_JOB_ID}_$(date +%Y%m%d_%H%M%S)
+OUT=${READS_BASE}/coassembly_SRRbatch315330334520521_${SLURM_JOB_ID}_$(date +%Y%m%d_%H%M%S)
 
 # Temporary directory
-TMP=/ibex/project/c2233/halophiles_fastq/tmp/megahit_SRRbatch315330334520521_${SLURM_JOB_ID}
+TMP=${READS_BASE}/tmp/megahit_SRRbatch315330334520521_${SLURM_JOB_ID}
 mkdir -p "$TMP"
 
 # Build comma-separated lists of R1 and R2 files

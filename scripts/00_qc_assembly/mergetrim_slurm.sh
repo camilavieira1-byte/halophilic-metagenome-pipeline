@@ -6,9 +6,9 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --partition=batch
-#SBATCH --account=pi-rosadoas
+#SBATCH --account=YOUR_SLURM_ACCOUNT
 
 source activate phabox_env
-cd /ibex/project/c2233/phages_camila
+cd ${SALINE_BASE}
 
 python mergetrim.py

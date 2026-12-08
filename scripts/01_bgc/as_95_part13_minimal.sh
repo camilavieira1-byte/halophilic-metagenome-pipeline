@@ -3,11 +3,11 @@
 #SBATCH --time=12:00:00
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=200G
-#SBATCH -o /ibex/project/c2233/phages_camila/logs/as95min_%j.out
-#SBATCH -e /ibex/project/c2233/phages_camila/logs/as95min_%j.err
+#SBATCH -o ${SALINE_BASE}/logs/as95min_%j.out
+#SBATCH -e ${SALINE_BASE}/logs/as95min_%j.err
 set -eo pipefail
 module load antismash/8.0.4
-BASE=/ibex/project/c2233/phages_camila
+BASE="${SALINE_BASE:?export SALINE_BASE to the data directory}"
 cd "$BASE"
 export TMPDIR="$BASE/tmp_antismash"
 mkdir -p "$TMPDIR" logs

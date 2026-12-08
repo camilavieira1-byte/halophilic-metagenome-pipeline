@@ -1,6 +1,8 @@
 import pandas as pd, ast, os
-BASE = "/ibex/project/c2233/phages_camila"
-CK   = "/ibex/project/c2233/halophiles_fastq/checkm_42402427/storage/bin_stats_ext.tsv"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
+READS = os.environ.get("READS_BASE", ".")
+CK   = os.path.join(READS, "checkm_42402427/storage/bin_stats_ext.tsv")
 
 ar = pd.read_csv(f"{BASE}/mag_phylogeny/gtdbtk_r232/gtdbtk.ar53.summary.tsv",
                  sep="\t").set_index("user_genome")
@@ -54,7 +56,7 @@ print(f"GTDB-Tk warnings among carriers: {(w.str.len() > 0).sum()} of {len(hits)
 # ---- where the clusters sit ----------------------------------------------
 A = pd.read_csv(f"{BASE}/bgc_gcf_assignments.tsv", sep="\t")
 t = A[A["product"].astype(str).str.contains("thioamitide", case=False, na=False)]
-m = pd.read_csv("/ibex/project/c2233/halophiles_fastq/coassemblies_all/mag_contig_map_final.tsv",
+m = pd.read_csv(os.path.join(READS, "coassemblies_all/mag_contig_map_final.tsv"),
                 sep="\t", header=None, names=["key", "mag"])
 m["contig"]   = m["key"].str.rsplit("|", n=1).str[1]
 m["assembly"] = m["mag"].str.split("__").str[0]

@@ -9,8 +9,8 @@
 
 module load antismash/8.0.4
 set -eo pipefail
-cd /ibex/project/c2233/phages_camila
-export TMPDIR=/ibex/project/c2233/phages_camila/tmp_antismash
+cd ${SALINE_BASE}
+export TMPDIR=${SALINE_BASE}/tmp_antismash
 mkdir -p "$TMPDIR"
 
 P=$(printf "%03d" "$SLURM_ARRAY_TASK_ID")

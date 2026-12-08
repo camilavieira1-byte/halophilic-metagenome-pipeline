@@ -2,9 +2,11 @@
 import pandas as pd, glob, os, re, sys
 from Bio import SeqIO
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
+READS = os.environ.get("READS_BASE", ".")
 AS   = f"{BASE}/antismash_outputs"
-MAP  = "/ibex/project/c2233/halophiles_fastq/coassemblies_all/mag_contig_map_final.tsv"
+MAP  = os.path.join(READS, "coassemblies_all/mag_contig_map_final.tsv")
 
 A = pd.read_csv(f"{BASE}/bgc_gcf_assignments.tsv", sep="\t", dtype=str)
 m = pd.read_csv(MAP, sep="\t", header=None, names=["key", "mag"])

@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=votu_map
-#SBATCH --output=/ibex/project/c2233/phages_camila/logs/votumap_%A_%a.out
-#SBATCH --error=/ibex/project/c2233/phages_camila/logs/votumap_%A_%a.err
+#SBATCH --output=${SALINE_BASE}/logs/votumap_%A_%a.out
+#SBATCH --error=${SALINE_BASE}/logs/votumap_%A_%a.err
 #SBATCH --time=08:00:00
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
@@ -9,7 +9,7 @@
 set -eo pipefail
 module load samtools bwa coverm
 
-BASE=/ibex/project/c2233/phages_camila
+BASE="${SALINE_BASE:?export SALINE_BASE to the data directory}"
 BAM_DIR="$BASE/mapping_bams"
 OUT_DIR="$BASE/votu_coverm_collated"
 REF="$BASE/shared_reference.fasta"

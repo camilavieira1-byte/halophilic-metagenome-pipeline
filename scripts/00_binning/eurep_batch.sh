@@ -6,7 +6,7 @@
 #SBATCH --mem=128G
 #SBATCH --output=eukrep_batch.out
 #SBATCH --error=eukrep_batch.err
-#SBATCH --chdir=/ibex/project/c2233/halophiles_fastq/coassemblies_all
+#SBATCH --chdir=${READS_BASE}/coassemblies_all
 
 module purge
 unset LD_LIBRARY_PATH

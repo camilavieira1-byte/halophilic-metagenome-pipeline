@@ -3,7 +3,8 @@ import glob, os
 import numpy as np, pandas as pd
 from scipy.stats import pearsonr, spearmanr
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
 
 def load_dir(d, col):
     fs = sorted(glob.glob(f"{BASE}/{d}/*.tsv"))

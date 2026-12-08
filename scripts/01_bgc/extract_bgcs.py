@@ -5,9 +5,9 @@ import glob, os
 from collections import Counter
 from Bio import SeqIO
 
-ROOT = "/ibex/project/c2233/phages_camila/antismash_outputs"
-FNA  = "/ibex/project/c2233/phages_camila/bgc_regions.fna"
-TSV  = "/ibex/project/c2233/phages_camila/bgc_regions_metadata.tsv"
+ROOT = os.path.join(BASE, "antismash_outputs")
+FNA  = os.path.join(BASE, "bgc_regions.fna")
+TSV  = os.path.join(BASE, "bgc_regions_metadata.tsv")
 
 rows, n_files, n_skip = [], 0, 0
 with open(FNA, "w") as fa:

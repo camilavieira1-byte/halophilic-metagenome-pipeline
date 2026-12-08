@@ -2,7 +2,8 @@
 import glob, os, sys
 import numpy as np, pandas as pd
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
 files = sorted(glob.glob(f"{BASE}/votu_coverm_collated/*.tsv"))
 print(f"files: {len(files)}")
 

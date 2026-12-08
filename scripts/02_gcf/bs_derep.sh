@@ -3,10 +3,10 @@
 #SBATCH --time=12:00:00
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=128G
-#SBATCH -o /ibex/project/c2233/phages_camila/logs/bs_derep_%j.out
-#SBATCH -e /ibex/project/c2233/phages_camila/logs/bs_derep_%j.err
+#SBATCH -o ${SALINE_BASE}/logs/bs_derep_%j.out
+#SBATCH -e ${SALINE_BASE}/logs/bs_derep_%j.err
 set -eo pipefail
-BASE=/ibex/project/c2233/phages_camila
+BASE="${SALINE_BASE:?export SALINE_BASE to the data directory}"
 source "$BASE/miniconda3/etc/profile.d/conda.sh"
 conda activate bigscape
 cd "$BASE"

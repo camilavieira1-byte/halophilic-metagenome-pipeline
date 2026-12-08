@@ -2,7 +2,8 @@
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
 rc  = pd.read_csv(f"{BASE}/biosample_read_counts.tsv", sep="\t").set_index("BioSample")
 bsm = pd.read_csv(f"{BASE}/analysis_metadata_v4_biosamples.csv").set_index("BioSample")
 

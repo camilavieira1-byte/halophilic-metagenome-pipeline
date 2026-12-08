@@ -21,7 +21,8 @@ import sys, os, gzip
 import numpy as np
 import pandas as pd
 
-BASE = "/ibex/project/c2233/phages_camila"
+import os
+BASE = os.environ.get("SALINE_BASE", ".")
 os.chdir(BASE)
 RNG = np.random.default_rng(1)
 MIN_SAMPLES = 10          # samples with the host detected, per pair

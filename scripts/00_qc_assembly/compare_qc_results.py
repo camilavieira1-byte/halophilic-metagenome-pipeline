@@ -2,7 +2,8 @@
 import pandas as pd
 from pathlib import Path
 
-BASE = Path("/ibex/project/c2233/phages_camila")
+import os
+BASE = Path(os.environ.get("SALINE_BASE", "."))
 
 # ---------- genomad pipeline: virus calls scored by BOTH phabox contamination and checkv ----------
 genomad_rows = []

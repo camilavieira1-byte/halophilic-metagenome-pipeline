@@ -9,7 +9,7 @@
 # per site, Bray-Curtis between sites, lm(log(1 - Bray + 1e-6) ~ log(km)).
 
 library(vegan)
-BASE <- "/ibex/project/c2233/phages_camila"; setwd(BASE)
+BASE <- Sys.getenv("SALINE_BASE", unset = "."); setwd(BASE)
 OUT  <- "decay_sites_both.tsv"
 EPS  <- 1e-6
 
