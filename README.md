@@ -43,7 +43,7 @@ three layers.
 | BGC prediction | antiSMASH v8.0.4 | `01_bgc/as_95_array.sh` |
 | BGC clustering | BiG-SCAPE v2.0.3, Pfam 39.0, MIBiG 4.0 | `02_gcf/bs_cluster.sh` |
 | Quantification | CoverM v0.6.1 | `03_quant/*_remap.sh` |
-| Viral discovery | geNomad v1.8.0, CheckV v1.0.1 | (virome manuscript) |
+| Viral catalogue | geNomad v1.8.0 + PhaBOX v2 (union), CheckV v1.0.1 | (companion repo) |
 | Trees | IQ-TREE v3.1.4 | `06_phylogeny/`, `08_figures/` |
 
 `04_detect/build_all.py` applies the detection rule and writes the
@@ -80,9 +80,16 @@ the paper reports site-level results on the 121 labels and the
 coordinate grouping as a sensitivity analysis. No script
 reconstructs the labels: the metadata file is their provenance.
 
-The **viral catalogue** (geNomad, CheckV, PhaBOX2, vOTU
-clustering) is described in the companion virome manuscript and
-its code is deposited there.
+The **viral catalogue** is built in the companion repository
+(https://github.com/camilavieira1-byte/virusfromsalineenvironmentscatalog,
+archived at https://doi.org/10.5281/zenodo.23397184): viral
+contigs identified by the union of geNomad v1.8.0 and PhaBOX v2
+calls, contamination and provirus checks with PhaBOX v2, quality
+and completeness with CheckV v1.0.1, and species-level clustering
+with PhaBOX v2 at 95% ANI over 85% alignment fraction. This study
+uses the main catalogue of 7,163 vOTUs unchanged; only the
+per-BioSample quantification of it
+(`03_quant/votu_remap_collated.sh`) is done here.
 
 ## Reproducing
 
