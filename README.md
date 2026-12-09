@@ -26,20 +26,21 @@ three layers.
     scripts/05_community/     PERMANOVA, Mantel, varpart, decay
     scripts/06_phylogeny/     phylogenetic signal, thioamitide tree
     scripts/07_coupling/      MAG-GCF co-occurrence
-    scripts/08_figures/       figures 1, 2, 5 and the phylogeny figure
+    scripts/08_figures/       figures 1-4
     env/                      conda environment exports
 
 ## Pipeline and software
 
 | Stage | Tool | Script |
 |---|---|---|
-| Read QC | fastp v0.23.4 | `00_qc_assembly/mergetrim.py` |
+| Read QC | fastp v0.23.2 | `00_qc_assembly/fastp_array.slurm` |
 | Coassembly | MEGAHIT v1.2.9 | `00_qc_assembly/batches/megahit_*.sh` |
+| Assembly QC | MetaQUAST v5.2.0 | `00_qc_assembly/submit_metaquast.sh` |
 | Eukaryote filter | EukRep v1.1.0 | `00_qc_assembly/drreurep.sh` |
 | Mapping for binning | BWA-MEM v0.7.17 | `00_binning/map_bwa_prok.sh` |
 | Binning | MetaBAT2 v2.15, MaxBin2 v2.2.7, CONCOCT v1.1.0 | `00_binning/run_*.sh` |
 | Bin refinement | DAS Tool v1.1.6 | `00_binning/run_dastool_all.sh` |
-| MAG QC | CheckM v1.2.2 | `00_binning/checkm_*.sh` |
+| MAG QC | CheckM v1.2.2, CheckM2 v1.1.0 | `00_binning/checkm_*.sh` |
 | BGC prediction | antiSMASH v8.0.4 | `01_bgc/as_95_array.sh` |
 | BGC clustering | BiG-SCAPE v2.0.3, Pfam 39.0, MIBiG 4.0 | `02_gcf/bs_cluster.sh` |
 | Quantification | CoverM v0.6.1 | `03_quant/*_remap.sh` |
@@ -57,7 +58,7 @@ ratio of 0.5 against expected breadth and 300 aligned bases.
 
 ## Not in this repository
 
-Four steps ran interactively and have no wrapper script on disk.
+Three steps ran interactively and have no wrapper script on disk.
 The commands and versions are given here so they can be repeated;
 their outputs are on Zenodo.
 
@@ -68,9 +69,6 @@ their outputs are on Zenodo.
   is not deposited.
 - **MinCED v0.4.2** — CRISPR array detection in the 2,029 MAGs for
   virus-host linking.
-- **fastp v0.23.4** — invoked through `mergetrim.py`, which also
-  merges run-level fastqs.
-
 The **121 site labels** are curated, not computed. They live in
 column `Site` of `analysis_metadata_v4_biosamples.csv` and group
 BioSamples by sampling locality where coordinates were rounded or
@@ -99,8 +97,10 @@ per-BioSample quantification of it
    the deposited ones.
 4. Run the scripts in `05_community/` in any order; each is
    self-contained and reads the matrices and metadata.
-5. Figures: `08_figures/figure1.R`, `figure_bgc.R`, `figure5.R`.
-   `figure1.R` needs PROJ data; if `sf` reports a missing CRS, set
+5. Figures: `08_figures/figure1_v6.R` (Fig 1), `figure_bgc.R`
+   (Fig 2), `figure3_v1.R` (Fig 3) and `figure4_v1.R` (Fig 4, which
+   composites the iTOL tree export with the statistical panels).
+   `figure1_v6.R` needs PROJ data; if `sf` reports a missing CRS, set
    `PROJ_DATA` and `GDAL_DATA` to the environment's `share/`
    directories.
 
