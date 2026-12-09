@@ -2,7 +2,10 @@
 
 Code for the analyses and figures in *[title]*, Vieira et al.
 
+This pipeline (all versions): https://doi.org/10.5281/zenodo.24981770
+This release (v1.0.1): https://doi.org/10.5281/zenodo.25011933
 Derived data: https://doi.org/10.5281/zenodo.24981730
+Viral catalogue: https://doi.org/10.5281/zenodo.23397184
 Raw reads: public SRA/ENA accessions listed in
 `analysis_metadata_v4_biosamples.csv` (Zenodo).
 
