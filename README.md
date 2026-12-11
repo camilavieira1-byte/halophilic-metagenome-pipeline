@@ -30,7 +30,6 @@ three layers.
     scripts/05_community/     PERMANOVA, Mantel, varpart, decay
     scripts/06_phylogeny/     phylogenetic signal, repertoire Mantel,
                               thioamitide tree, iTOL BGC datasets
-    scripts/07_coupling/      MAG-GCF co-occurrence
     scripts/08_figures/       figures
     scripts/09_hostlink/      virus-host linking, iTOL virus datasets
     env/                      conda environment exports
@@ -133,11 +132,13 @@ the same on both trees before exporting.
 5. Figures: `08_figures/figure1.R` (Figure 1) and
    `08_figures/figure_bgc.R` (Figure 2) write their files directly.
    `08_figures/figure3.R` (Figure 3) merges the distance-decay fits,
-   the variance partition and the two layer-structure panels. It reuses
-   `figure1_pairs.tsv.gz` and `figure1_fits.tsv` when `figure1.R` has
-   already written them and recomputes them otherwise, and it needs the
-   `bray_{GCF,vOTU,MAG}.rds` distance matrices from
-   `05_community/nmds_three.R`, which must be run first.
+   the variance partition and the two layer-structure panels. It computes
+   the pairwise distances on first run and caches them as
+   `figure1_pairs.tsv.gz` and `figure1_fits.tsv` — named for the earlier
+   layout in which these panels were Figure 1b–d — reusing the cache
+   afterwards. It also needs the `bray_{GCF,vOTU,MAG}.rds` matrices from
+   `05_community/nmds_three.R`, which must be run first, and reads the
+   site-level partition from `varpart_sites_both.tsv`.
    Figure 4 is built in two steps — `08_figures/figure_phylosignal.R`
    draws panels C and D, then
 
@@ -150,6 +151,14 @@ the same on both trees before exporting.
    `figure1.R` needs PROJ data; if `sf` reports a missing CRS, set
    `PROJ_DATA` and `GDAL_DATA` to the environment's `share/`
    directories.
+
+Figures 1 and 3 as submitted were finished by hand. The scripts here
+draw the figure and write the PNG; that output was then opened in
+Inkscape for final layout adjustment and re-exported at 600 dpi as
+`figure1ink.png` and `figure3ink.png`. So these scripts reproduce the
+analysis and everything plotted — every value, fit and panel — but not
+the exact placement of elements in the submitted files. Figures 2 and 4
+are the scripts' output unedited.
 
 Scripts take their paths from two environment variables:
 

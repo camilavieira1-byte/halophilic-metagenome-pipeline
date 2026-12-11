@@ -36,7 +36,9 @@ SETS <- c("GCF", "vOTU", "MAG")
 META <- read.csv("analysis_metadata_v4_biosamples.csv", stringsAsFactors = FALSE)
 rownames(META) <- META$BioSample
 
-# ---- decay pairs: reuse figure1_v5.R's output if it is there ---------------
+# ---- decay pairs: computed here and cached. The two cache files are named
+#      for the layout in which these panels were Figure 1b-d; figure1.R has
+#      not written them since the panels moved here. -------------------------
 if (file.exists("figure1_pairs.tsv.gz") && file.exists("figure1_fits.tsv")) {
   P   <- read.delim(gzfile("figure1_pairs.tsv.gz"))
   FIT <- read.delim("figure1_fits.tsv")
@@ -295,10 +297,20 @@ pf <- ggplot(H2, aes(xc, yc)) +
 # 6. Panel f bins the same pairs 80 by 80; rho is Spearman between the two
 #    full distance vectors, which is the Mantel statistic itself.
 
+# Panel letters beside each title rather than out at the cell corner. The
+# fractions differ per panel because the y-axis labels differ in width; they
+# were measured off the rendered figure.
+p1 <- p1 + theme(plot.tag.position = c(0.09, 1))
+p2 <- p2 + theme(plot.tag.position = c(0.09, 1))
+p3 <- p3 + theme(plot.tag.position = c(0.11, 1))
+pd <- pd + theme(plot.tag.position = c(0.32, 1))
+pe <- pe + theme(plot.tag.position = c(0.30, 1))
+pf <- pf + theme(plot.tag.position = c(0.31, 1))
+
 fig <- p1 + p2 + p3 + pd + pe + pf +
   plot_layout(nrow = 2, heights = c(1, 1.15), widths = c(1.2, 1, 1),
               guides = "collect") +
-  plot_annotation(tag_levels = list(c("a","b","c","d","e","f"))) &
+  plot_annotation(tag_levels = list(c("A","B","C","D","E","F"))) &
   theme(legend.position = "bottom", legend.box = "horizontal",
         legend.text = element_text(size = ANN_PT),
         legend.key.size = unit(3.2, "mm"), legend.margin = margin(0,0,0,0))
