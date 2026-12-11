@@ -3,7 +3,8 @@
 Code for the analyses and figures in *[title]*, Vieira et al.
 
 This pipeline (all versions): https://doi.org/10.5281/zenodo.24981770
-This release (v1.0.1): https://doi.org/10.5281/zenodo.25011933
+Each tagged release is archived under that concept DOI; cite the
+version-specific DOI shown on the Zenodo record for the release you used.
 Derived data: https://doi.org/10.5281/zenodo.24981730
 Viral catalogue: https://doi.org/10.5281/zenodo.23397184
 Raw reads: public SRA/ENA accessions listed in
@@ -27,9 +28,11 @@ three layers.
     scripts/03_quant/         read recruitment, pooling validation
     scripts/04_detect/        detection rule, rarefaction, matrices
     scripts/05_community/     PERMANOVA, Mantel, varpart, decay
-    scripts/06_phylogeny/     phylogenetic signal, thioamitide tree
+    scripts/06_phylogeny/     phylogenetic signal, repertoire Mantel,
+                              thioamitide tree, iTOL BGC datasets
     scripts/07_coupling/      MAG-GCF co-occurrence
-    scripts/08_figures/       figures 1-4
+    scripts/08_figures/       figures
+    scripts/09_hostlink/      virus-host linking, iTOL virus datasets
     env/                      conda environment exports
 
 ## Pipeline and software
@@ -49,6 +52,8 @@ three layers.
 | Quantification | CoverM v0.6.1 | `03_quant/*_remap.sh` |
 | Viral catalogue | geNomad v1.8.0 + PhaBOX v2 (union), CheckV v1.0.1 | (companion repo) |
 | Trees | IQ-TREE v3.1.4 | `06_phylogeny/`, `08_figures/` |
+| Repertoire Mantel | vegan, ape | `06_phylogeny/mantel_repertoire.R` |
+| Virus-host linking | MinCED v0.4.2, BLAST+ v2.17.0 | `09_hostlink/crispr_link.slurm`, `09_hostlink/build_virus_host_links.py` |
 
 `04_detect/build_all.py` applies the detection rule and writes the
 abundance matrices. Usage:
@@ -59,9 +64,20 @@ The matrices in the paper use `build <layer> 0.5 300`, a coverage
 ratio of 0.5 against expected breadth and 300 aligned bases.
 `sweep` reproduces the threshold sensitivity analysis.
 
+## Virus-host links
+
+`09_hostlink/crispr_link.slurm` runs MinCED on the 2,029 MAGs and
+BLASTs the resulting spacers against the 7,163 vOTUs;
+`09_hostlink/build_virus_host_links.py` merges those hits with
+prophage integration calls into `virus_host_links.tsv`; and
+`09_hostlink/make_itol_viruslink.py` writes the two iTOL
+`DATASET_BINARY` files that mark linked genomes on the trees.
+The current build gives 302 links over 177 MAGs and 287 vOTUs
+(164 bacterial and 13 archaeal genomes linked).
+
 ## Not in this repository
 
-Three steps ran interactively and have no wrapper script on disk.
+Two steps ran interactively and have no wrapper script on disk.
 The commands and versions are given here so they can be repeated;
 their outputs are on Zenodo.
 
@@ -70,8 +86,7 @@ their outputs are on Zenodo.
   the bac120 and ar53 alignments behind every phylogenetic result.
   Only r232 is used; an earlier r226 assignment was superseded and
   is not deposited.
-- **MinCED v0.4.2** — CRISPR array detection in the 2,029 MAGs for
-  virus-host linking.
+
 The **121 site labels** are curated, not computed. They live in
 column `Site` of `analysis_metadata_v4_biosamples.csv` and group
 BioSamples by sampling locality where coordinates were rounded or
@@ -92,6 +107,14 @@ uses the main catalogue of 7,163 vOTUs unchanged; only the
 per-BioSample quantification of it
 (`03_quant/votu_remap_collated.sh`) is done here.
 
+The **two tree panels of Figure 4** are exported by hand from iTOL
+(https://itol.embl.de) after uploading the datasets written by
+`06_phylogeny/make_itol_bgc.py` and `09_hostlink/make_itol_viruslink.py`.
+Upload them inner ring to outer: phylum strip, BGC class symbols,
+virus-host link, BGC count bars — and check that the ring order is
+the same on both trees before exporting.
+`08_figures/make_figure4.py` takes the two SVG exports from there.
+
 ## Reproducing
 
 1. Recreate environments from `env/*.yml`.
@@ -100,10 +123,18 @@ per-BioSample quantification of it
    the deposited ones.
 4. Run the scripts in `05_community/` in any order; each is
    self-contained and reads the matrices and metadata.
-5. Figures: `08_figures/figure1_v6.R` (Fig 1), `figure_bgc.R`
-   (Fig 2), `figure3_v1.R` (Fig 3) and `figure4_v1.R` (Fig 4, which
-   composites the iTOL tree export with the statistical panels).
-   `figure1_v6.R` needs PROJ data; if `sf` reports a missing CRS, set
+5. Figures: `08_figures/figure1.R` (Figure 1) and
+   `08_figures/figure_bgc.R` (Figure 2) write their files directly.
+   Figure 4 is built in two steps — `08_figures/figure_phylosignal.R`
+   draws panels C and D, then
+
+       python3 08_figures/make_figure4.py BAC120.svg AR53.svg \
+           legend_panel.svg figure_phylosignal.png Figure4.png
+
+   composites them with the two iTOL tree exports and redraws the key
+   at 7 pt, placing the two trees at the same magnification so their
+   BGC-count rings are comparable on the page.
+   `figure1.R` needs PROJ data; if `sf` reports a missing CRS, set
    `PROJ_DATA` and `GDAL_DATA` to the environment's `share/`
    directories.
 
