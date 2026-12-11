@@ -87,6 +87,13 @@ their outputs are on Zenodo.
   Only r232 is used; an earlier r226 assignment was superseded and
   is not deposited.
 
+The **BioSample-level variance partition** in Figure 3D is carried in
+`08_figures/figure3.R` as literal values. `05_community/varpart_all.R`
+prints that partition to its SLURM log and writes no table, so the
+figure cannot read it back; only the site level, from
+`varpart_sites_both.tsv`, is recomputed on each run. Re-running
+`varpart_all.R` reproduces the numbers.
+
 The **121 site labels** are curated, not computed. They live in
 column `Site` of `analysis_metadata_v4_biosamples.csv` and group
 BioSamples by sampling locality where coordinates were rounded or
@@ -125,6 +132,12 @@ the same on both trees before exporting.
    self-contained and reads the matrices and metadata.
 5. Figures: `08_figures/figure1.R` (Figure 1) and
    `08_figures/figure_bgc.R` (Figure 2) write their files directly.
+   `08_figures/figure3.R` (Figure 3) merges the distance-decay fits,
+   the variance partition and the two layer-structure panels. It reuses
+   `figure1_pairs.tsv.gz` and `figure1_fits.tsv` when `figure1.R` has
+   already written them and recomputes them otherwise, and it needs the
+   `bray_{GCF,vOTU,MAG}.rds` distance matrices from
+   `05_community/nmds_three.R`, which must be run first.
    Figure 4 is built in two steps — `08_figures/figure_phylosignal.R`
    draws panels C and D, then
 
